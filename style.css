@@ -12,11 +12,13 @@ nav{
     position:fixed;
     top:0;
     width:100%;
-    background:#111;
+    background:transparent;
     padding:20px;
     display:flex;
     justify-content:space-between;
     align-items:center;
+    transition:0.3s;
+    z-index:1000;
 }
 
 .logo{
@@ -37,6 +39,11 @@ nav{
 .nav-links a{
     color:white;
     text-decoration:none;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#00e5ff;
 }
 
 section{
@@ -65,4 +72,40 @@ section{
 #contact{
     background:#888;
     color:white;
+}
+nav.scrolled{
+    background:#ff0000;
+    box-shadow:0 4px 10px rgba(0,0,0,0.5);
+}
+.menu-toggle{
+    display:none;
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+}
+
+@media (max-width:768px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:70px;
+        right:0;
+        width:100%;
+        background:#111;
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links li{
+        margin:15px 0;
+    }
 }
